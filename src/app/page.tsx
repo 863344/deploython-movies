@@ -2,16 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Plus, Check, Star, Search, Info } from "lucide-react";
+import { Play, Plus, Check, Star, Search } from "lucide-react";
 
-// Hardcoded high-fidelity dataset bypasses API latency
 const MOVIES = [
-  { id: 1, title: "Dune: Part Two", year: 2024, rating: 8.8, genre: "Sci-Fi", desc: "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge.", image: "https://images.unsplash.com/photo-1618519764620-7403abdbdf9c?q=80&w=800&auto=format&fit=crop" },
-  { id: 2, title: "Oppenheimer", year: 2023, rating: 8.4, genre: "Drama", desc: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.", image: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?q=80&w=800&auto=format&fit=crop" },
-  { id: 3, title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.7, genre: "Action", desc: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People.", image: "https://images.unsplash.com/photo-1608889825103-eb5ed706fc64?q=80&w=800&auto=format&fit=crop" },
-  { id: 4, title: "Interstellar", year: 2014, rating: 8.6, genre: "Sci-Fi", desc: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.", image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=800&auto=format&fit=crop" },
-  { id: 5, title: "The Dark Knight", year: 2008, rating: 9.0, genre: "Action", desc: "When the menace known as the Joker wreaks havoc, Batman must accept one of the greatest psychological tests.", image: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?q=80&w=800&auto=format&fit=crop" },
-  { id: 6, title: "Inception", year: 2010, rating: 8.8, genre: "Sci-Fi", desc: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task.", image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop" },
+  { id: 1, title: "Dune: Part Two", year: 2024, rating: 8.8, genre: "Sci-Fi", desc: "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge.", image: "https://images.unsplash.com/photo-1618519764620-7403abdbdf9c?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=Way9Dexny3w" },
+  { id: 2, title: "Oppenheimer", year: 2023, rating: 8.4, genre: "Drama", desc: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.", image: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=uYPbbksJxIg" },
+  { id: 3, title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.7, genre: "Action", desc: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People.", image: "https://images.unsplash.com/photo-1608889825103-eb5ed706fc64?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=shW9i6k8cB0" },
+  { id: 4, title: "Interstellar", year: 2014, rating: 8.6, genre: "Sci-Fi", desc: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.", image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E" },
+  { id: 5, title: "The Dark Knight", year: 2008, rating: 9.0, genre: "Action", desc: "When the menace known as the Joker wreaks havoc, Batman must accept one of the greatest psychological tests.", image: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY" },
+  { id: 6, title: "Inception", year: 2010, rating: 8.8, genre: "Sci-Fi", desc: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task.", image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0" },
 ];
 
 const GENRES = ["All", "Sci-Fi", "Action", "Drama"];
@@ -23,7 +22,6 @@ export default function MovieDiscovery() {
   const [watchlist, setWatchlist] = useState<number[]>([]);
   const [isMounted, setIsMounted] = useState(false);
 
-  // LocalStorage Sync (Hydration safe)
   useEffect(() => {
     setIsMounted(true);
     const saved = localStorage.getItem("movie_watchlist");
@@ -44,11 +42,11 @@ export default function MovieDiscovery() {
     return matchesSearch && matchesGenre;
   });
 
-  if (!isMounted) return null; // Prevent server/client HTML mismatch
+  if (!isMounted) return null;
 
   return (
     <div className="min-h-screen bg-zinc-950 pb-24">
-      {/* Hero Section (Netflix Style) */}
+      {/* Hero Section */}
       <div className="relative h-[80vh] w-full overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent z-10" />
@@ -71,9 +69,14 @@ export default function MovieDiscovery() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
             className="flex gap-4 pt-4"
           >
-            <button className="flex items-center gap-2 bg-white text-black px-8 py-3 rounded-md font-bold hover:bg-zinc-200 transition-colors">
-              <Play fill="currentColor" size={20} /> Play
-            </button>
+            <a 
+              href={HERO_MOVIE.trailer} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 bg-white text-black px-8 py-3 rounded-md font-bold hover:bg-zinc-200 transition-colors"
+            >
+              <Play fill="currentColor" size={20} /> Watch Trailer
+            </a>
             <button 
               onClick={() => toggleWatchlist(HERO_MOVIE.id)}
               className="flex items-center gap-2 bg-zinc-500/40 text-white px-8 py-3 rounded-md font-bold hover:bg-zinc-500/60 backdrop-blur-md transition-colors border border-white/10"
