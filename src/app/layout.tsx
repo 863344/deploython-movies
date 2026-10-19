@@ -6,13 +6,15 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Cinematic | Discovery",
-  description: "Next-generation movie discovery platform.",
+  description: "Discover 31 acclaimed films with movie posters, YouTube trailers, and a personal watchlist. Cinematic by 863344.",
+  authors: [{ name: "863344", url: "https://github.com/863344" }],
+  creator: "863344",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth bg-zinc-950">
-      <body className={`${inter.className} bg-zinc-950 text-zinc-50 antialiased selection:bg-red-600 selection:text-white`}>
+    <html lang="en">
+      <body className={`${inter.className} antialiased`}>
         {children}
       </body>
     </html>

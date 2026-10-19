@@ -1,0 +1,219 @@
+[
+  {
+    "title": "The Dark Knight",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Dark Knight (2008) Official Trailer #1 - Christopher Nolan Movie HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "Oppenheimer",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Oppenheimer | New Trailer",
+    "channel": "Universal Pictures"
+  },
+  {
+    "title": "Spider-Man: Across the Spider-Verse",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "SPIDER-MAN: ACROSS THE SPIDER-VERSE - Official Trailer #2 (HD)",
+    "channel": "Sony Pictures Entertainment"
+  },
+  {
+    "title": "Dune: Part Two",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Dune: Part Two | Official Trailer",
+    "channel": "Warner Bros."
+  },
+  {
+    "title": "Interstellar",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Interstellar - Trailer - Official Warner Bros. UK",
+    "channel": "Warner Bros. UK & Ireland"
+  },
+  {
+    "title": "The Shawshank Redemption",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Shawshank Redemption | Official Trailer | Warner Bros. Entertainment",
+    "channel": "Warner Bros. Entertainment"
+  },
+  {
+    "title": "The Godfather",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "THE GODFATHER | 50th Anniversary Trailer | Paramount Movies",
+    "channel": "Paramount Movies"
+  },
+  {
+    "title": "The Godfather Part II",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Godfather Part II - Trailer",
+    "channel": "Paramount Movies"
+  },
+  {
+    "title": "12 Angry Men",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "12 ANGRY MEN (1957) | Official Trailer | MGM",
+    "channel": "Amazon MGM Studios"
+  },
+  {
+    "title": "Inception",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Inception (2010) Official Trailer #1 - Christopher Nolan Movie HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "The Lord of the Rings: The Return of the King",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Lord of the Rings: The Return of the King Official Trailer #1 - (2003) HD",
+    "channel": "Movieclips"
+  },
+  {
+    "title": "Pulp Fiction",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Pulp Fiction Official Trailer #1 - (1994) HD",
+    "channel": "Movieclips"
+  },
+  {
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Lord of the Rings: The Fellowship of the Ring Official Trailer #1 - (2001) HD",
+    "channel": "Movieclips"
+  },
+  {
+    "title": "Schindler's List",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Schindler's List (1993) Official Trailer - Liam Neeson, Steven Spielberg Movie HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "The Lord of the Rings: The Two Towers",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Lord of the Rings: The Two Towers - Original Theatrical Trailer",
+    "channel": "Warner Bros. Rewind"
+  },
+  {
+    "title": "Forrest Gump",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Forrest Gump - Trailer",
+    "channel": "Paramount Movies"
+  },
+  {
+    "title": "Star Wars: The Empire Strikes Back",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Star Wars Episode V: The Empire Strikes Back - Trailer",
+    "channel": "Star Wars"
+  },
+  {
+    "title": "Fight Club",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Fight Club | #TBT Trailer | 20th Century FOX",
+    "channel": "20th Century Studios"
+  },
+  {
+    "title": "The Matrix",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Matrix (1999) Official Trailer #1 - Sci-Fi Action Movie",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "The Good, the Bad and the Ugly",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Good, the Bad, and the Ugly Official Trailer #1 - Clint Eastwood Movie (1966) HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "One Flew Over the Cuckoo's Nest",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "One Flew Over The Cuckoo's Nest (1975) Official Trailer #1 - Jack Nicholson Movie HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "Se7en",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Se7en (1995) Official Trailer - Brad Pitt, Morgan Freeman Movie HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "Goodfellas",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Goodfellas (1990) Official Trailer #1 - Martin Scorsese Movie",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "It's a Wonderful Life",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "IT'S A WONDERFUL LIFE | Official Trailer | Paramount Movies",
+    "channel": "Paramount Movies"
+  },
+  {
+    "title": "Seven Samurai",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Seven Samurai (1954) Trailer #1 | Movieclips Classic Trailers",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "The Green Mile",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Green Mile (1999) Official Trailer - Tom Hanks Movie HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "Life Is Beautiful",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Life Is Beautiful | Official Trailer (HD) - Roberto Benigni, Nicoletta Braschi | MIRAMAX",
+    "channel": "Miramax"
+  },
+  {
+    "title": "The Silence of the Lambs",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "The Silence of the Lambs Official Trailer #1 - Anthony Hopkins Movie (1991) HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "Saving Private Ryan",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Saving Private Ryan (1998) Trailer #1 | Movieclips Classic Trailers",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "City of God",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "City of God (2002) Official Trailer - Crime Drama HD",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  },
+  {
+    "title": "Terminator 2: Judgment Day",
+    "poster": 200,
+    "trailer": 200,
+    "videoTitle": "Terminator 2: Judgment Day (1991) Trailer #1 | Movieclips Classic Trailers",
+    "channel": "Rotten Tomatoes Classic Trailers"
+  }
+]

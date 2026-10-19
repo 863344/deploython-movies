@@ -1,164 +1,96 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Play, Plus, Check, Star, Search } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Bookmark, Check, Film, Play, Plus, Search, Star, X } from "lucide-react";
+import { getSnapshot, getServerSnapshot, subscribe, parseWatchlist, saveWatchlist } from "./watchlist";
+import MOVIES from "./movies.json";
 
-const MOVIES = [
-  { id: 1, title: "Dune: Part Two", year: 2024, rating: 8.8, genre: "Sci-Fi", desc: "Paul Atreides unites with Chani and the Fremen while on a warpath of revenge.", image: "https://images.unsplash.com/photo-1618519764620-7403abdbdf9c?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=Way9Dexny3w" },
-  { id: 2, title: "Oppenheimer", year: 2023, rating: 8.4, genre: "Drama", desc: "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.", image: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=uYPbbksJxIg" },
-  { id: 3, title: "Spider-Man: Across the Spider-Verse", year: 2023, rating: 8.7, genre: "Action", desc: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People.", image: "https://images.unsplash.com/photo-1608889825103-eb5ed706fc64?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=shW9i6k8cB0" },
-  { id: 4, title: "Interstellar", year: 2014, rating: 8.6, genre: "Sci-Fi", desc: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.", image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E" },
-  { id: 5, title: "The Dark Knight", year: 2008, rating: 9.0, genre: "Action", desc: "When the menace known as the Joker wreaks havoc, Batman must accept one of the greatest psychological tests.", image: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=EXeTwQWrcwY" },
-  { id: 6, title: "Inception", year: 2010, rating: 8.8, genre: "Sci-Fi", desc: "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task.", image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop", trailer: "https://www.youtube.com/watch?v=YoHD9XEInc0" },
-];
-
-const GENRES = ["All", "Sci-Fi", "Action", "Drama"];
-const HERO_MOVIE = MOVIES[0];
+const GENRES = ["All", ...new Set(MOVIES.map(movie => movie.genre))];
+const trailerUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 export default function MovieDiscovery() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeGenre, setActiveGenre] = useState("All");
-  const [watchlist, setWatchlist] = useState<number[]>([]);
-  const [isMounted, setIsMounted] = useState(false);
+  const [showWatchlist, setShowWatchlist] = useState(false);
+  const [sort, setSort] = useState("curated");
+  const [storageNotice, setStorageNotice] = useState("");
+  const [announcement, setAnnouncement] = useState("");
+  const [failedImages, setFailedImages] = useState<number[]>([]);
+  const saved = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const watchlist = parseWatchlist(saved).filter(id => MOVIES.some(movie => movie.id === id));
+  const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    setIsMounted(true);
-    const saved = localStorage.getItem("movie_watchlist");
-    if (saved) setWatchlist(JSON.parse(saved));
-  }, []);
-
-  useEffect(() => {
-    if (isMounted) localStorage.setItem("movie_watchlist", JSON.stringify(watchlist));
-  }, [watchlist, isMounted]);
-
-  const toggleWatchlist = (id: number) => {
-    setWatchlist(prev => prev.includes(id) ? prev.filter(mId => mId !== id) : [...prev, id]);
-  };
-
-  const filteredMovies = MOVIES.filter(movie => {
-    const matchesSearch = movie.title.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesGenre = activeGenre === "All" || movie.genre === activeGenre;
-    return matchesSearch && matchesGenre;
-  });
-
-  if (!isMounted) return null;
+  function toggleWatchlist(id: number) {
+    const current = parseWatchlist(getSnapshot()).filter(item => MOVIES.some(movie => movie.id === item));
+    const removing = current.includes(id);
+    const persisted = saveWatchlist(removing ? current.filter(item => item !== id) : [...current, id]);
+    setStorageNotice(persisted ? "" : "Browser storage is unavailable. Your watchlist will last for this session only.");
+    setAnnouncement(`${MOVIES.find(movie => movie.id === id)?.title} ${removing ? "removed from" : "added to"} your watchlist.`);
+  }
+  function browse(savedOnly: boolean) {
+    setShowWatchlist(savedOnly);
+    setSearchQuery("");
+    setActiveGenre("All");
+  }
+  const filteredMovies = MOVIES.filter(movie =>
+    movie.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) &&
+    (activeGenre === "All" || movie.genre === activeGenre) &&
+    (!showWatchlist || watchlist.includes(movie.id))
+  ).sort((a, b) => sort === "rating" ? b.rating - a.rating : sort === "newest" ? b.year - a.year : a.id - b.id);
 
   return (
-    <div className="min-h-screen bg-zinc-950 pb-24">
-      {/* Hero Section */}
-      <div className="relative h-[80vh] w-full overflow-hidden">
-        <div className="absolute inset-0 bg-black/40 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent z-10" />
-        <img src={HERO_MOVIE.image} alt="Hero" className="absolute inset-0 w-full h-full object-cover scale-105" />
-        
-        <div className="absolute bottom-1/4 left-0 z-20 px-8 md:px-16 w-full max-w-4xl flex flex-col gap-4">
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="text-6xl md:text-8xl font-black tracking-tighter text-white drop-shadow-2xl"
-          >
-            {HERO_MOVIE.title}
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl text-zinc-300 max-w-2xl text-shadow"
-          >
-            {HERO_MOVIE.desc}
-          </motion.p>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="flex gap-4 pt-4"
-          >
-            <a 
-              href={HERO_MOVIE.trailer} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-white text-black px-8 py-3 rounded-md font-bold hover:bg-zinc-200 transition-colors"
-            >
-              <Play fill="currentColor" size={20} /> Watch Trailer
-            </a>
-            <button 
-              onClick={() => toggleWatchlist(HERO_MOVIE.id)}
-              className="flex items-center gap-2 bg-zinc-500/40 text-white px-8 py-3 rounded-md font-bold hover:bg-zinc-500/60 backdrop-blur-md transition-colors border border-white/10"
-            >
-              {watchlist.includes(HERO_MOVIE.id) ? <Check size={20} /> : <Plus size={20} />} 
-              Watchlist
-            </button>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Discovery Controls */}
-      <div className="px-8 md:px-16 py-8 flex flex-col md:flex-row gap-6 justify-between items-center relative z-20 -mt-12 bg-zinc-950/80 backdrop-blur-xl border-y border-white/5">
-        <div className="flex gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-hide">
-          {GENRES.map(genre => (
-            <button
-              key={genre}
-              onClick={() => setActiveGenre(genre)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
-                activeGenre === genre ? "bg-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.5)]" : "bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800"
-              }`}
-            >
-              {genre}
-            </button>
-          ))}
-        </div>
-        
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
-          <input
-            type="text"
-            placeholder="Search titles..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 text-white text-sm rounded-full pl-10 pr-4 py-2.5 focus:outline-none focus:border-red-500 transition-colors"
-          />
-        </div>
-      </div>
-
-      {/* Grid Architecture */}
-      <div className="px-8 md:px-16 pt-12">
-        <h2 className="text-2xl font-semibold text-white mb-6 tracking-tight">
-          {searchQuery ? "Search Results" : `${activeGenre} Movies`}
-        </h2>
-        
-        <motion.div layout className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
-          <AnimatePresence>
-            {filteredMovies.map((movie) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.2 }}
-                key={movie.id}
-                className="group relative aspect-[2/3] bg-zinc-900 rounded-xl overflow-hidden cursor-pointer"
-              >
-                <img src={movie.image} alt={movie.title} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                  <h3 className="font-bold text-white leading-tight mb-1">{movie.title}</h3>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-zinc-300 mb-3">
-                    <span className="text-red-500 flex items-center gap-1"><Star size={12} fill="currentColor"/> {movie.rating}</span>
-                    <span>•</span>
-                    <span>{movie.year}</span>
-                    <span>•</span>
-                    <span>{movie.genre}</span>
-                  </div>
-                  <button 
-                    onClick={(e) => { e.stopPropagation(); toggleWatchlist(movie.id); }}
-                    className={`w-full py-2 rounded flex items-center justify-center gap-2 text-sm font-bold transition-colors ${
-                      watchlist.includes(movie.id) ? "bg-white/20 text-white hover:bg-white/30" : "bg-red-600 text-white hover:bg-red-700"
-                    }`}
-                  >
-                    {watchlist.includes(movie.id) ? <Check size={16} /> : <Plus size={16} />}
-                    {watchlist.includes(movie.id) ? "In Watchlist" : "Add to Watchlist"}
-                  </button>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+      <a href="#catalog" className="skip-link">Skip to movies</a>
+      <div className="site-shell">
+        <header className="site-header">
+          <a className="brand" href="#" onClick={() => browse(false)} aria-label="Cinematic home"><Film size={22} strokeWidth={1.5} /><span>CINEMATIC<span className="brand-dot">.</span></span></a>
+          <nav aria-label="Main navigation">
+            <a className={!showWatchlist ? "nav-link active" : "nav-link"} href="#catalog" aria-current={!showWatchlist ? "page" : undefined} onClick={() => browse(false)}>Discover</a>
+            <a className={showWatchlist ? "nav-link active" : "nav-link"} href="#catalog" aria-current={showWatchlist ? "page" : undefined} onClick={() => browse(true)}>My watchlist <span className="nav-count">{watchlist.length}</span></a>
+          </nav>
+          <div className="search-box"><Search size={17} aria-hidden="true" /><input type="search" aria-label="Search movie titles" placeholder="Find your next film" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />{searchQuery && <button aria-label="Clear search" onClick={() => setSearchQuery("")}><X size={16} /></button>}</div>
+        </header>
+        <main>
+          <section className="hero" aria-labelledby="hero-title">
+            <div className="hero-art" aria-hidden="true">{!failedImages.includes(0) && <Image src="https://image.tmdb.org/t/p/w1280/o869RihWTdTyBcEZBjz0izvEsVf.jpg" alt="" fill sizes="(max-width: 1400px) 100vw, 1400px" preload onError={() => setFailedImages(previous => [...previous, 0])} />}</div>
+            <div className="hero-shade" />
+            <div className="hero-content">
+              <div className="eyebrow hero-label"><span className="spotlight-dot" /> THE SPOTLIGHT <span className="eyebrow-divider">/</span> 01</div>
+              <h1 id="hero-title">DUNE<span>PART TWO</span></h1>
+              <div className="hero-meta"><span className="rating"><Star size={14} fill="currentColor" /> {MOVIES[0].rating}</span><span>2024</span><span>Sci-Fi / Adventure</span><span className="age-rating">PG-13</span></div>
+              <p className="hero-description">Some destinies are written in sand.<br />Follow Paul Atreides into a world of impossible choices, extraordinary power, and the fight for a future.</p>
+              <div className="hero-actions">
+                <a className="button primary" href={trailerUrl(MOVIES[0].trailer)} target="_blank" rel="noopener noreferrer" aria-label="Watch Dune: Part Two trailer on YouTube (opens a new tab)"><Play size={17} fill="currentColor" /> Watch trailer <ArrowUpRight size={15} /></a>
+                <button className="button secondary" onClick={() => toggleWatchlist(1)} aria-pressed={watchlist.includes(1)}>{watchlist.includes(1) ? <Check size={18} /> : <Plus size={18} />}{watchlist.includes(1) ? "In your watchlist" : "Add to watchlist"}</button>
+              </div><span className="trailer-caption">Trailers open on YouTube</span>
+            </div>
+            <div className="hero-footer"><a className="creator-signature" href="https://github.com/863344" target="_blank" rel="noopener noreferrer" aria-label="Cinematic, created by 863344 on GitHub"><Film size={13} /> CINEMATIC <span className="muted">/ BY 863344</span></a><a href="#catalog">Explore the collection <ArrowDown size={14} /></a></div>
+          </section>
+          <section className="catalog" id="catalog" aria-labelledby="catalog-title">
+            <div className="catalog-heading"><div><p className="eyebrow">{showWatchlist ? "SAVED FOR A GOOD NIGHT" : "A LITTLE ESCAPE. A GREAT STORY."}</p><h2 id="catalog-title">{showWatchlist ? "Your next movie nights." : searchQuery.trim() ? "A story worth finding." : "Find your next favorite."}</h2></div><span className="collection-note"><span className="tiny-line" /> THE CURATED COLLECTION</span></div>
+            <div className="catalog-controls"><div className="genre-filters" aria-label="Filter by genre">{GENRES.map(genre => <button key={genre} onClick={() => setActiveGenre(genre)} aria-pressed={genre === activeGenre} className={genre === activeGenre ? "genre active" : "genre"}>{genre === "All" ? "All films" : genre}</button>)}</div><label className="sort-label">Sort by <select aria-label="Sort movies" value={sort} onChange={event => setSort(event.target.value)}><option value="curated">Our picks</option><option value="rating">Top rated</option><option value="newest">Newest first</option></select></label></div>
+            <div className="results-bar"><p role="status">{filteredMovies.length} {filteredMovies.length === 1 ? "film" : "films"}{searchQuery.trim() ? ` matching “${searchQuery.trim()}”` : " to explore"}</p>{(searchQuery || activeGenre !== "All") && <button className="reset-filters" onClick={() => { setSearchQuery(""); setActiveGenre("All"); }}>Clear filters <X size={13} /></button>}</div>
+            {storageNotice && <p className="storage-notice" role="status">{storageNotice}</p>}
+            <div className="sr-only" role="status" aria-live="polite">{announcement}</div>
+            <motion.div layout={!reducedMotion} className="movie-grid">
+              <AnimatePresence initial={false} mode="popLayout">{filteredMovies.map(movie => <motion.article key={movie.id} layout={!reducedMotion} initial={{ opacity: 0, y: reducedMotion ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.97 }} className="movie-card">
+                <div className="poster-wrap">
+                  <a className="poster-link" href={trailerUrl(movie.trailer)} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${movie.title} trailer on YouTube (opens a new tab)`}>
+                    {failedImages.includes(movie.id) ? <div className="poster-fallback"><Film size={32} /><span>{movie.title}</span><small>Poster unavailable</small></div> : <Image src={movie.image} alt={`${movie.title} movie poster`} fill sizes="(max-width: 540px) 45vw, (max-width: 900px) 30vw, (max-width: 1200px) 22vw, 16vw" onError={() => setFailedImages(previous => [...previous, movie.id])} />}
+                    <span className="poster-overlay"><span className="poster-play"><Play size={24} fill="currentColor" /></span><span>Watch trailer on YouTube <ArrowUpRight size={14} /></span></span>
+                  </a>
+                  <button className={`save-button ${watchlist.includes(movie.id) ? "saved" : ""}`} onClick={() => toggleWatchlist(movie.id)} aria-pressed={watchlist.includes(movie.id)} aria-label={`${watchlist.includes(movie.id) ? "Remove" : "Add"} ${movie.title} ${watchlist.includes(movie.id) ? "from" : "to"} watchlist`} title={watchlist.includes(movie.id) ? "Remove from watchlist" : "Add to watchlist"}>{watchlist.includes(movie.id) ? <Check size={17} /> : <Plus size={17} />}</button>
                 </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                <div className="movie-info"><h3>{movie.title}</h3><div className="movie-meta"><span>{movie.year} <span className="meta-dot">·</span> {movie.genre}</span><a className="rating" href={`https://www.imdb.com/title/${movie.imdbId}/`} target="_blank" rel="noopener noreferrer" aria-label={`${movie.title}: IMDb rating ${movie.rating.toFixed(1)} (opens a new tab)`}><Star size={12} fill="currentColor" /> {movie.rating.toFixed(1)}</a></div><a className="trailer-link" href={trailerUrl(movie.trailer)} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${movie.title} trailer on YouTube (opens a new tab)`}><Play size={12} /> Watch trailer <ArrowUpRight size={13} /></a></div>
+              </motion.article>)}</AnimatePresence>
+            </motion.div>
+            {filteredMovies.length === 0 && <div className="empty-state"><Bookmark size={30} /><h3>{showWatchlist && watchlist.length === 0 ? "Your next great watch starts here." : "No films found this time."}</h3><p>{showWatchlist && watchlist.length === 0 ? "Tap the + on a poster to save a film for later." : "Try a different title or clear your genre filter."}</p><button className="button secondary" onClick={() => browse(false)}>Explore all films <ArrowUpRight size={16} /></button></div>}
+          </section>
+        </main>
+        <footer className="site-footer"><div><a href="#" className="footer-brand">CINEMATIC<span className="brand-dot">.</span></a><p>For the love of a good story.</p><p className="copyright">© 2026 <a href="https://github.com/863344" target="_blank" rel="noopener noreferrer">863344</a> · Original site design &amp; code. All rights reserved.</p></div><div className="footer-details"><span>31 films. A world of cinema.</span><span>Ratings are a snapshot · <a href="https://www.imdb.com/chart/top/" target="_blank" rel="noopener noreferrer">Explore IMDb Top 250</a></span><span>Movie artwork belongs to its respective owners.</span><span>Posters via IMDb · Backdrop via TMDB · Trailers on YouTube</span></div></footer>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

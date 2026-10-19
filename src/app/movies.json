@@ -1,0 +1,312 @@
+[
+  {
+    "id": 1,
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "rating": 8.4,
+    "genre": "Sci-Fi",
+    "imdbId": "tt15239678",
+    "trailer": "Way9Dexny3w",
+    "image": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Oppenheimer",
+    "year": 2023,
+    "rating": 8.2,
+    "genre": "Drama",
+    "imdbId": "tt15398776",
+    "trailer": "uYPbbksJxIg",
+    "image": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "rating": 8.5,
+    "genre": "Animation",
+    "imdbId": "tt9362722",
+    "trailer": "shW9i6k8cB0",
+    "image": "https://m.media-amazon.com/images/M/MV5BNThiZjA3MjItZGY5Ni00ZmJhLWEwN2EtOTBlYTA4Y2E0M2ZmXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Interstellar",
+    "year": 2014,
+    "rating": 8.7,
+    "genre": "Sci-Fi",
+    "imdbId": "tt0816692",
+    "trailer": "zSWdZVtXT7E",
+    "image": "https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 5,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "rating": 9.1,
+    "genre": "Action",
+    "imdbId": "tt0468569",
+    "trailer": "EXeTwQWrcwY",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Inception",
+    "year": 2010,
+    "rating": 8.8,
+    "genre": "Sci-Fi",
+    "imdbId": "tt1375666",
+    "trailer": "YoHD9XEInc0",
+    "image": "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 7,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "rating": 9.3,
+    "genre": "Drama",
+    "imdbId": "tt0111161",
+    "trailer": "PLl99DlL6b4",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 8,
+    "title": "The Godfather",
+    "year": 1972,
+    "rating": 9.2,
+    "genre": "Crime",
+    "imdbId": "tt0068646",
+    "trailer": "Ew9ngL1GZvs",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 9,
+    "title": "The Godfather Part II",
+    "year": 1974,
+    "rating": 9,
+    "genre": "Crime",
+    "imdbId": "tt0071562",
+    "trailer": "9O1Iy9od7-A",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDIxMzBlZDktZjMxNy00ZGI4LTgxNDEtYWRlNzRjMjJmOGQ1XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 10,
+    "title": "12 Angry Men",
+    "year": 1957,
+    "rating": 9,
+    "genre": "Drama",
+    "imdbId": "tt0050083",
+    "trailer": "TEN-2uTi2c0",
+    "image": "https://m.media-amazon.com/images/M/MV5BYjE4NzdmOTYtYjc5Yi00YzBiLWEzNDEtNTgxZGQ2MWVkN2NiXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Schindler's List",
+    "year": 1993,
+    "rating": 9,
+    "genre": "Drama",
+    "imdbId": "tt0108052",
+    "trailer": "gG22XNhtnoY",
+    "image": "https://m.media-amazon.com/images/M/MV5BNjM1ZDQxYWUtMzQyZS00MTE1LWJmZGYtNGUyNTdlYjM3ZmVmXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 12,
+    "title": "The Lord of the Rings: The Return of the King",
+    "year": 2003,
+    "rating": 9,
+    "genre": "Fantasy",
+    "imdbId": "tt0167260",
+    "trailer": "r5X-hFf6Bwo",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTZkMjBjNWMtZGI5OC00MGU0LTk4ZTItODg2NWM3NTVmNWQ4XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 13,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "rating": 8.9,
+    "genre": "Fantasy",
+    "imdbId": "tt0120737",
+    "trailer": "V75dMMIW2B4",
+    "image": "https://m.media-amazon.com/images/M/MV5BNzIxMDQ2YTctNDY4MC00ZTRhLTk4ODQtMTVlOWY4NTdiYmMwXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 14,
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "rating": 8.8,
+    "genre": "Crime",
+    "imdbId": "tt0110912",
+    "trailer": "s7EdQ4FqbhY",
+    "image": "https://m.media-amazon.com/images/M/MV5BYTViYTE3ZGQtNDBlMC00ZTAyLTkyODMtZGRiZDg0MjA2YThkXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 15,
+    "title": "The Lord of the Rings: The Two Towers",
+    "year": 2002,
+    "rating": 8.8,
+    "genre": "Fantasy",
+    "imdbId": "tt0167261",
+    "trailer": "Y4neBR0h39c",
+    "image": "https://m.media-amazon.com/images/M/MV5BMGQxMDdiOWUtYjc1Ni00YzM1LWE2NjMtZTg3Y2JkMjEzMTJjXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 16,
+    "title": "The Good, the Bad and the Ugly",
+    "year": 1966,
+    "rating": 8.8,
+    "genre": "Western",
+    "imdbId": "tt0060196",
+    "trailer": "WCN5JJY_wiA",
+    "image": "https://m.media-amazon.com/images/M/MV5BMWM5ZjQxM2YtNDlmYi00ZDNhLWI4MWUtN2VkYjBlMTY1ZTkwXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 17,
+    "title": "Forrest Gump",
+    "year": 1994,
+    "rating": 8.8,
+    "genre": "Drama",
+    "imdbId": "tt0109830",
+    "trailer": "bLvqoHBptjg",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDYwNzVjMTItZmU5YS00YjQ5LTljYjgtMjY2NDVmYWMyNWFmXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 18,
+    "title": "Fight Club",
+    "year": 1999,
+    "rating": 8.8,
+    "genre": "Drama",
+    "imdbId": "tt0137523",
+    "trailer": "BdJKm16Co6M",
+    "image": "https://m.media-amazon.com/images/M/MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 19,
+    "title": "Star Wars: The Empire Strikes Back",
+    "year": 1980,
+    "rating": 8.7,
+    "genre": "Sci-Fi",
+    "imdbId": "tt0080684",
+    "trailer": "JNwNXF9Y6kY",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTkxNGFlNDktZmJkNC00MDdhLTg0MTEtZjZiYWI3MGE5NWIwXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 20,
+    "title": "The Matrix",
+    "year": 1999,
+    "rating": 8.7,
+    "genre": "Sci-Fi",
+    "imdbId": "tt0133093",
+    "trailer": "vKQi3bBA1y8",
+    "image": "https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 21,
+    "title": "Goodfellas",
+    "year": 1990,
+    "rating": 8.7,
+    "genre": "Crime",
+    "imdbId": "tt0099685",
+    "trailer": "2ilzidi_J8Q",
+    "image": "https://m.media-amazon.com/images/M/MV5BN2E5NzI2ZGMtY2VjNi00YTRjLWI1MDUtZGY5OWU1MWJjZjRjXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 22,
+    "title": "One Flew Over the Cuckoo's Nest",
+    "year": 1975,
+    "rating": 8.6,
+    "genre": "Drama",
+    "imdbId": "tt0073486",
+    "trailer": "OXrcDonY-B8",
+    "image": "https://m.media-amazon.com/images/M/MV5BYjBkMjgzMzYtNzRiMS00NDc3LWE4YTUtZjYxYjZhNjNhYzhhXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 23,
+    "title": "Se7en",
+    "year": 1995,
+    "rating": 8.6,
+    "genre": "Thriller",
+    "imdbId": "tt0114369",
+    "trailer": "znmZoVkCjpI",
+    "image": "https://m.media-amazon.com/images/M/MV5BY2IzNzMxZjctZjUxZi00YzAxLTk3ZjMtODFjODdhMDU5NDM1XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 24,
+    "title": "Seven Samurai",
+    "year": 1954,
+    "rating": 8.6,
+    "genre": "Action",
+    "imdbId": "tt0047478",
+    "trailer": "wJ1TOratCTo",
+    "image": "https://m.media-amazon.com/images/M/MV5BZjliMWExOTMtZDQ3ZS00NWU3LWIyN2EtMjllNzk3ZTNlYzg4XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 25,
+    "title": "It's a Wonderful Life",
+    "year": 1946,
+    "rating": 8.6,
+    "genre": "Drama",
+    "imdbId": "tt0038650",
+    "trailer": "iLR3gZrU2Xo",
+    "image": "https://m.media-amazon.com/images/M/MV5BMDM4OWFhYjEtNTE5Yy00NjcyLTg5N2UtZDQwNDZlYjlmNDU5XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 26,
+    "title": "The Silence of the Lambs",
+    "year": 1991,
+    "rating": 8.6,
+    "genre": "Thriller",
+    "imdbId": "tt0102926",
+    "trailer": "W6Mm8Sbe__o",
+    "image": "https://m.media-amazon.com/images/M/MV5BNDdhOGJhYzctYzYwZC00YmI2LWI0MjctYjg4ODdlMDExYjBlXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 27,
+    "title": "Saving Private Ryan",
+    "year": 1998,
+    "rating": 8.6,
+    "genre": "War",
+    "imdbId": "tt0120815",
+    "trailer": "9CiW_DgxCnQ",
+    "image": "https://m.media-amazon.com/images/M/MV5BZGZhZGQ1ZWUtZTZjYS00MDJhLWFkYjctN2ZlYjE5NWYwZDM2XkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 28,
+    "title": "City of God",
+    "year": 2002,
+    "rating": 8.6,
+    "genre": "Crime",
+    "imdbId": "tt0317248",
+    "trailer": "dcUOO4Itgmw",
+    "image": "https://m.media-amazon.com/images/M/MV5BYjY4NGI5OTUtY2ZlZS00Zjk4LTk5N2MtN2JmYWVjNGNmMGRlXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 29,
+    "title": "The Green Mile",
+    "year": 1999,
+    "rating": 8.6,
+    "genre": "Drama",
+    "imdbId": "tt0120689",
+    "trailer": "Ki4haFrqSrw",
+    "image": "https://m.media-amazon.com/images/M/MV5BMTUxMzQyNjA5MF5BMl5BanBnXkFtZTYwOTU2NTY3._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 30,
+    "title": "Life Is Beautiful",
+    "year": 1997,
+    "rating": 8.6,
+    "genre": "Drama",
+    "imdbId": "tt0118799",
+    "trailer": "8CTjcVr9Iao",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTBhOGYzZjQtYzE0Mi00MGIwLWE0MWYtNzMxNTM2OTFkM2NjXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  },
+  {
+    "id": 31,
+    "title": "Terminator 2: Judgment Day",
+    "year": 1991,
+    "rating": 8.6,
+    "genre": "Action",
+    "imdbId": "tt0103064",
+    "trailer": "CRRlbK5w8AE",
+    "image": "https://m.media-amazon.com/images/M/MV5BNGMyMGNkMDUtMjc2Ni00NWFlLTgyODEtZTY2MzBiZTg0OWZiXkEyXkFqcGc@._V1_QL75_UX500_.jpg"
+  }
+]
